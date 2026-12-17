@@ -1,0 +1,28 @@
+#!/sbin/sh
+
+OUTFD=$2
+ZIPFILE=$3
+
+ui_print() {
+  echo "ui_print $1" > /proc/self/fd/$OUTFD
+  echo "ui_print" > /proc/self/fd/$OUTFD
+}
+
+ui_print "Flashing patched boot.img..."
+
+SLOT=$(getprop ro.boot.slot_suffix)
+if [ -z "$SLOT" ]; then
+  ui_print "Error: Could not detect active slot!"
+  exit 1
+fi
+
+ui_print "Detected active slot: $SLOT"
+TARGET="/dev/block/by-name/boot$SLOT"
+
+if [ ! -e "$TARGET" ]; then
+  ui_print "Error: $TARGET not found!"
+  exit 1
+fi
+
+unzip -p "$ZIPFILE" boot.img | dd of="$TARGET" bs=4M
+ui_print "Done! Rebooting to system is recommended."
