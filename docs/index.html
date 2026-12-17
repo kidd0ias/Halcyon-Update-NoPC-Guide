@@ -10,7 +10,7 @@
 <body>
   <header class="hero">
     <div class="container">
-      <span class="badge">tanzanite • A/B • No PC</span>
+      <span class="badge">Global A/B Devices • Tested on tanzanite (Redmi Note 14 4G) • No PC</span>
       <h1>Halcyon OTA &amp; Re-Root Guide</h1>
       <p class="subtitle">Update Halcyon (e.g., 16.2 → 17.0) and restore root using only your phone, Kernel Flasher, and an SD card.</p>
     </div>
@@ -19,16 +19,16 @@
   <main class="container">
     <section class="warning-card">
       <h2>⚠️ Warning: No PC Safety Net</h2>
-      <p>Without a PC, you do not have <code>fastboot</code> to recover from a bad flash. This guide was only tested on <strong>tanzanite</strong>. Always double-check that your <code>vendor_boot.img</code>, OTA zip, and <code>boot.img</code> match your exact device and target build, and <strong>back up all important data first</strong>. You proceed at your own risk.</p>
+      <p>Without a PC, you do not have <code>fastboot</code> to recover from a bad flash. This guide is written for global A/B devices and was specifically tested on <strong>tanzanite (Redmi Note 14 4G)</strong>—other devices or builds may differ. Always double-check that your <code>vendor_boot.img</code>, OTA zip, and <code>boot.img</code> match your exact device and target build, and <strong>back up all important data first</strong>. You proceed at your own risk.</p>
     </section>
 
     <section class="card">
       <h2>Requirements</h2>
       <ul>
-        <li>Rooted on your current ROM (Magisk, KernelSU / KernelSU Next; APatch untested)</li>
+        <li>Global A/B device rooted on your current ROM (Magisk, KernelSU / KernelSU Next; APatch untested)</li>
         <li><strong>Kernel Flasher</strong> app</li>
         <li>Exact target <code>vendor_boot.img</code></li>
-        <li>Exact target <code>ota-halcyon_tanzanite-xxxxx.zip</code></li>
+        <li>Exact target Halcyon OTA <code>.zip</code> for your device codename (tested with <code>tanzanite</code> / Redmi Note 14 4G)</li>
         <li>Exact target <code>boot.img</code> (or already-patched <code>boot.img</code>)</li>
         <li>SD card with enough free space</li>
         <li>File manager (e.g., MT Manager or ZArchiver)</li>
@@ -40,7 +40,7 @@
       <ol class="steps">
         <li>
           <strong>Prepare your SD card first</strong>
-          <p>Copy your target <code>ota-xxxx.zip</code> (and <code>boot.img</code> zip if already built) to your SD card before flashing anything.</p>
+          <p>Copy your target OTA <code>.zip</code> (and <code>boot.img</code> zip if already built) to your SD card before flashing anything.</p>
         </li>
         <li>
           <strong>Grant root to Kernel Flasher</strong>
@@ -60,7 +60,7 @@
         </li>
         <li>
           <strong>Apply the OTA from SD card</strong>
-          <p>Go to <strong>Apply update &gt; Choose from SD card</strong>, select your <code>ota-xxxx.zip</code>, and wait 2–5 minutes for it to finish. Skip <em>Format data</em> for a dirty update (only format data if it bootloops).</p>
+          <p>Go to <strong>Apply update &gt; Choose from SD card</strong>, select your OTA <code>.zip</code>, and wait 2–5 minutes for it to finish. Skip <em>Format data</em> for a dirty update (only format data if it bootloops).</p>
         </li>
         <li>
           <strong>After the OTA finishes</strong>
@@ -92,8 +92,8 @@ OUTFD=$2
 ZIPFILE=$3
 
 ui_print() {
-  echo "ui_print $1" > /proc/self/fd/$OUTFD
-  echo "ui_print" > /proc/self/fd/$OUTFD
+  echo "ui_print $1" &gt; /proc/self/fd/$OUTFD
+  echo "ui_print" &gt; /proc/self/fd/$OUTFD
 }
 
 ui_print "Flashing patched boot.img..."
@@ -148,7 +148,7 @@ ui_print "Done! Rebooting to system is recommended."</code></pre>
 
   <footer class="footer">
     <div class="container">
-      <p>Built for the <code>tanzanite</code> / Halcyon community • Tested without a PC.</p>
+      <p>For global A/B devices • Tested on <code>tanzanite</code> (Redmi Note 14 4G) without a PC.</p>
     </div>
   </footer>
 
