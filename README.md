@@ -1,8 +1,8 @@
-# Halcyon No-PC OTA & Re-Root Guide
+# Halcyon No-PC OTA & Re-Root Guide (Global A/B Devices)
 
-A simple, no-PC guide and flashable zip template for updating Halcyon OTA (such as `16.2` → `17.0`) and restoring root (Magisk / KernelSU Next) on A/B devices.
+A simple, no-PC guide and flashable zip template for updating Halcyon OTA (such as `16.2` → `17.0`) and restoring root (Magisk / KernelSU Next) on global A/B Android devices.
 
-> ⚠️ **WARNING:** No PC means no `fastboot` safety net. Only tested on `tanzanite`. Double-check that every file matches your exact device and target build, and back up your data first. I am not responsible for bootloops, data loss, or soft-bricking.
+> ⚠️ **WARNING:** No PC means no `fastboot` safety net. This guide was tested on **`tanzanite` (Redmi Note 14 4G)**; steps or partition behavior on other global devices or builds may differ. Double-check that every file matches your exact device and target build, and back up your data first. I am not responsible for bootloops, data loss, or soft-bricking.
 
 ## Choose Your Option
 
