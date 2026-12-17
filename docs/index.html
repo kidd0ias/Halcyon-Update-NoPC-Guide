@@ -10,82 +10,104 @@
 <body>
   <header class="hero">
     <div class="container">
-      <span class="badge">Global A/B Devices • Tested on tanzanite (Redmi Note 14 4G) • No PC</span>
+      <div class="hero-top">
+        <span class="pill pill-accent">Global A/B Devices • No PC</span>
+        <span class="pill pill-info">Tested on tanzanite (Redmi Note 14 4G)</span>
+      </div>
       <h1>Halcyon OTA &amp; Re-Root Guide</h1>
-      <p class="subtitle">Update Halcyon (e.g., 16.2 → 17.0) and restore root using only your phone, Kernel Flasher, and an SD card.</p>
+      <p class="subtitle">Update Halcyon (such as 16.2 → 17.0) and restore root straight from your phone using Kernel Flasher and an SD card.</p>
+      <nav class="quick-nav" aria-label="Sections">
+        <a href="#requirements">Requirements</a>
+        <a href="#part-1">1. Vendor Boot &amp; OTA</a>
+        <a href="#part-2">2. Build Boot Zip</a>
+        <a href="#part-3">3. Flash &amp; Verify</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="warning-card">
-      <h2>⚠️ Warning: No PC Safety Net</h2>
-      <p>Without a PC, you do not have <code>fastboot</code> to recover from a bad flash. This guide is written for global A/B devices and was specifically tested on <strong>tanzanite (Redmi Note 14 4G)</strong>—other devices or builds may differ. Always double-check that your <code>vendor_boot.img</code>, OTA zip, and <code>boot.img</code> match your exact device and target build, and <strong>back up all important data first</strong>. You proceed at your own risk.</p>
+    <section class="warning-card" aria-label="Warning">
+      <div class="warning-header">
+        <h2>⚠️ No PC Safety Net — Read Before Flashing</h2>
+      </div>
+      <p>Without a PC, you do not have <code>fastboot</code> if something goes wrong. This guide is written for global A/B devices and was specifically tested on <strong>tanzanite (Redmi Note 14 4G)</strong>—other devices or builds may behave differently. Always verify that your <code>vendor_boot.img</code>, OTA zip, and <code>boot.img</code> match your exact device and target build, and <strong>back up your important data first</strong>. You proceed at your own risk.</p>
     </section>
 
-    <section class="card">
-      <h2>Requirements</h2>
-      <ul>
-        <li>Global A/B device rooted on your current ROM (Magisk, KernelSU / KernelSU Next; APatch untested)</li>
-        <li><strong>Kernel Flasher</strong> app</li>
+    <section id="requirements" class="card">
+      <div class="section-header">
+        <span class="section-num">i</span>
+        <h2>Requirements</h2>
+      </div>
+      <ul class="req-list">
+        <li>Rooted global A/B device (Magisk, KernelSU / KernelSU Next; APatch untested)</li>
+        <li><strong>Kernel Flasher</strong> app installed</li>
         <li>Exact target <code>vendor_boot.img</code></li>
-        <li>Exact target Halcyon OTA <code>.zip</code> for your device codename (tested with <code>tanzanite</code> / Redmi Note 14 4G)</li>
+        <li>Exact target Halcyon OTA <code>.zip</code> for your device</li>
         <li>Exact target <code>boot.img</code> (or already-patched <code>boot.img</code>)</li>
-        <li>SD card with enough free space</li>
-        <li>File manager (e.g., MT Manager or ZArchiver)</li>
+        <li>SD card + file manager (e.g., MT Manager or ZArchiver)</li>
       </ul>
     </section>
 
-    <section class="card">
-      <h2>Part 1 — Update vendor_boot &amp; OTA</h2>
-      <ol class="steps">
-        <li>
-          <strong>Prepare your SD card first</strong>
-          <p>Copy your target OTA <code>.zip</code> (and <code>boot.img</code> zip if already built) to your SD card before flashing anything.</p>
+    <section id="part-1" class="card">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>Update vendor_boot &amp; OTA</h2>
+      </div>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-title">Stage your files on the SD card first</span>
+          <p class="step-desc">Copy your target OTA <code>.zip</code> (and your <code>boot.img</code> flashable zip if already created) onto your SD card before flashing anything.</p>
         </li>
-        <li>
-          <strong>Grant root to Kernel Flasher</strong>
-          <p>Open your root manager, grant Superuser access to Kernel Flasher, and force-stop/reopen Kernel Flasher if it does not detect root right away.</p>
+        <li class="step-item">
+          <span class="step-title">Grant root access to Kernel Flasher</span>
+          <p class="step-desc">Open your root manager and Kernel Flasher, grant Superuser permissions, and force-stop/reopen Kernel Flasher if it still reports no root.</p>
         </li>
-        <li>
-          <strong>Flash <code>vendor_boot.img</code> to both Slot A and Slot B</strong>
-          <p>In Kernel Flasher, flash the new <code>vendor_boot.img</code> to both slots (matching <code>fastboot flash vendor_boot --slot=all</code>).</p>
+        <li class="step-item">
+          <span class="step-title">Flash <code>vendor_boot.img</code> to both Slot A and Slot B</span>
+          <p class="step-desc">In Kernel Flasher, flash the new <code>vendor_boot.img</code> to both slots so recovery and boot slots stay aligned (equivalent to <code>fastboot flash vendor_boot --slot=all</code>).</p>
         </li>
-        <li>
-          <strong>Decline switching the active slot</strong>
-          <p>When flashing the inactive slot, Kernel Flasher will prompt you to switch the active slot. Tap <strong>No / Cancel</strong> so your current OS slot remains active.</p>
+        <li class="step-item">
+          <span class="step-title">Decline switching the active slot</span>
+          <p class="step-desc">When flashing the inactive slot and prompted to switch active slots, tap <strong>No / Cancel</strong> so your current active OS slot stays active.</p>
         </li>
-        <li>
-          <strong>Reboot directly into Recovery</strong>
-          <p>Do not boot into Android yet. Reboot straight into Recovery via the power menu or hardware button combo (<strong>Power + Vol Up</strong>).</p>
+        <li class="step-item">
+          <span class="step-title">Reboot straight into Recovery</span>
+          <p class="step-desc">Skip normal Android boot for now and head directly into Recovery via your power menu or hardware button combo (<strong>Power + Vol Up</strong>).</p>
         </li>
-        <li>
-          <strong>Apply the OTA from SD card</strong>
-          <p>Go to <strong>Apply update &gt; Choose from SD card</strong>, select your OTA <code>.zip</code>, and wait 2–5 minutes for it to finish. Skip <em>Format data</em> for a dirty update (only format data if it bootloops).</p>
+        <li class="step-item">
+          <span class="step-title">Install the OTA from SD card</span>
+          <p class="step-desc">Select <strong>Apply update &gt; Choose from SD card</strong>, pick your target OTA <code>.zip</code>, and wait around 2–5 minutes. Skip <em>Format data</em> for a dirty update unless a bootloop forces a wipe.</p>
         </li>
-        <li>
-          <strong>After the OTA finishes</strong>
-          <p>If your flashable <code>boot.img</code> zip is already on your SD card and recovery asks to reboot to recovery for additional zips, tap <strong>Yes</strong> and jump to Part 3. Otherwise, tap <strong>No</strong> to boot into Android and build the zip in Part 2.</p>
+        <li class="step-item">
+          <span class="step-title">Handle the post-OTA recovery prompt</span>
+          <p class="step-desc">If your <code>boot.img</code> flashable zip is already on the SD card and recovery asks to reboot to recovery for extra zips, tap <strong>Yes</strong> and go to Part 3. Otherwise, tap <strong>No</strong> to boot into Android and build the zip in Part 2.</p>
         </li>
       </ol>
     </section>
 
-    <section class="card">
-      <h2>Part 2 — Build a Flashable boot.img Zip (On Android)</h2>
-      <p>You can either download this repo via <strong>Code → Download ZIP</strong> and replace <code>boot.img.placeholder</code>, or build it yourself using the steps below:</p>
-      <ol class="steps">
-        <li>
-          <strong>Create the folder structure</strong>
-          <p>Create a folder (for example <code>Download/ksu_flasher</code>). Inside it, create <code>META-INF/com/google/android/</code>.</p>
+    <section id="part-2" class="card">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>Build a Flashable boot.img Zip (On Android)</h2>
+      </div>
+      <p class="lead">Grab the repo archive via <strong>Code → Download ZIP</strong> and replace <code>boot.img.placeholder</code>, or assemble it manually with these steps:</p>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-title">Create the folder layout</span>
+          <p class="step-desc">Create a workspace folder (for example <code>Download/ksu_flasher</code>) and create <code>META-INF/com/google/android/</code> inside it.</p>
         </li>
-        <li>
-          <strong>Add your patched <code>boot.img</code></strong>
-          <p>Place your patched boot image in the root of <code>Download/ksu_flasher</code> and name it exactly <code>boot.img</code>.</p>
+        <li class="step-item">
+          <span class="step-title">Place your patched <code>boot.img</code> at the root</span>
+          <p class="step-desc">Put your patched boot image inside <code>Download/ksu_flasher</code> and name it exactly <code>boot.img</code>.</p>
         </li>
-        <li>
-          <strong>Create <code>update-binary</code></strong>
-          <p>Inside <code>META-INF/com/google/android/</code>, create a file named <code>update-binary</code> (no extension) and paste this script:</p>
-          <div class="code-wrap">
-            <button class="copy-btn" data-target="update-binary-code">Copy</button>
+        <li class="step-item">
+          <span class="step-title">Write <code>update-binary</code></span>
+          <p class="step-desc">Inside <code>META-INF/com/google/android/</code>, create a file named <code>update-binary</code> (no extension) containing:</p>
+          <div class="code-box">
+            <div class="code-toolbar">
+              <span>META-INF/com/google/android/update-binary</span>
+              <button class="copy-btn" data-target="update-binary-code">Copy</button>
+            </div>
             <pre><code id="update-binary-code">#!/sbin/sh
 
 OUTFD=$2
@@ -116,31 +138,34 @@ unzip -p "$ZIPFILE" boot.img | dd of="$TARGET" bs=4M
 ui_print "Done! Rebooting to system is recommended."</code></pre>
           </div>
         </li>
-        <li>
-          <strong>Create an empty <code>updater-script</code></strong>
-          <p>In the same <code>META-INF/com/google/android/</code> folder, create an empty file named <code>updater-script</code> (no extension).</p>
+        <li class="step-item">
+          <span class="step-title">Add an empty <code>updater-script</code></span>
+          <p class="step-desc">Create an empty file named <code>updater-script</code> (no extension) right next to <code>update-binary</code>.</p>
         </li>
-        <li>
-          <strong>Zip the contents (not the parent folder)</strong>
-          <p>Select both <code>boot.img</code> and <code>META-INF</code> inside <code>Download/ksu_flasher</code> and compress them into a <code>.zip</code> file (e.g., <code>ksu_next_boot.zip</code>). Move it to your SD card.</p>
+        <li class="step-item">
+          <span class="step-title">Compress the files (not the outer folder)</span>
+          <p class="step-desc">Select <code>boot.img</code> and <code>META-INF</code> together inside <code>Download/ksu_flasher</code>, pack them into a <code>.zip</code> (such as <code>ksu_next_boot.zip</code>), and copy it to your SD card.</p>
         </li>
       </ol>
     </section>
 
-    <section class="card">
-      <h2>Part 3 — Flash the Zip &amp; Verify Root</h2>
-      <ol class="steps">
-        <li>
-          <strong>Boot into Recovery</strong>
-          <p>Go to <strong>Apply update &gt; Choose from SD card</strong> and select your <code>ksu_next_boot.zip</code>.</p>
+    <section id="part-3" class="card">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>Flash the Zip &amp; Verify Root</h2>
+      </div>
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-title">Flash from SD card in Recovery</span>
+          <p class="step-desc">Go to <strong>Apply update &gt; Choose from SD card</strong> and pick your <code>ksu_next_boot.zip</code>.</p>
         </li>
-        <li>
-          <strong>Bypass signature warning</strong>
-          <p>When recovery warns that signature verification failed, tap <strong>Yes / Install anyway</strong>.</p>
+        <li class="step-item">
+          <span class="step-title">Confirm past signature verification</span>
+          <p class="step-desc">If recovery shows a signature verification warning, tap <strong>Yes / Install anyway</strong>.</p>
         </li>
-        <li>
-          <strong>Reboot &amp; verify</strong>
-          <p>Reboot to System, open your root manager (Magisk / KernelSU Next), and confirm it shows active/installed. You can then delete the temporary working folders while keeping a backup of your working images.</p>
+        <li class="step-item">
+          <span class="step-title">Reboot &amp; confirm root</span>
+          <p class="step-desc">Reboot to System, open your root manager (Magisk / KernelSU Next) to confirm root is active, then remove temporary working folders while keeping a backup of your working files.</p>
         </li>
       </ol>
     </section>
